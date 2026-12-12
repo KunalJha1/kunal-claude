@@ -1,0 +1,6 @@
+{
+  "name": "atc-footer",
+  "version": "0.2.0",
+  "description": "Shows context size, a gradient fill bar and estimated API cost in the mode line",
+  "types": "./types/index.d.ts"
+}

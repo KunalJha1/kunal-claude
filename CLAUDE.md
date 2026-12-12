@@ -1,0 +1,24 @@
+# Instructions for Claude
+
+This repository is the source of truth for my Claude Code setup on every computer (macOS and Windows).
+
+## Set up or update this computer
+
+1. Check `claude --version` is 2.1.287 or later. If not, run `claude update`.
+2. Clone this repository to `~/claude-setup`, or run `git pull --ff-only` there.
+3. Merge `settings.json` from here into `~/.claude/settings.json`. Back that file up first, set only the keys listed here and keep every other key.
+4. Add the marketplace, or refresh it if it is already added:
+   - `claude plugin marketplace add KunalJha1/claude-setup`
+   - `claude plugin marketplace update claude-setup`
+5. For each plugin in `.claude-plugin/marketplace.json`, run `claude plugin install <name>@claude-setup`. If it is already installed, run `claude plugin update <name>@claude-setup`.
+6. If `~/.claude/skills/<name>` holds an older hand-made copy of one of these mods, tell me and ask before removing it. Two copies would both draw.
+7. Run `claude plugin list`, confirm each one is loaded, and tell me to start a new session.
+
+## Change a mod
+
+1. Edit it here under `mods/<name>`, never in the installed copy.
+2. Raise `version` in its `.claude-plugin/plugin.json`. Other computers update only when it changes.
+3. Run `claude plugin validate mods/<name>` and `claude plugin test mods/<name>`.
+4. Commit, push, then update this computer with the steps above.
+
+Never commit keys, tokens or a whole `~/.claude/settings.json`.

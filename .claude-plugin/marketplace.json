@@ -1,0 +1,11 @@
+{
+  "name": "claude-setup",
+  "owner": { "name": "KunalJha1" },
+  "plugins": [
+    {
+      "name": "atc-footer",
+      "source": "./mods/atc-footer",
+      "description": "Context size, a gradient fill bar and estimated API cost in the mode line"
+    }
+  ]
+}
