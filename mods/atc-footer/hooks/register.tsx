@@ -1,7 +1,7 @@
 import { atom, read, update } from 'claude-code'
 import type { Register } from 'claude-code'
 
-import { cells, formatTokens, splitHint, tipColor } from './meter'
+import { cells, formatTokens, hasBackgroundWork, splitHint, tipColor } from './meter'
 
 // Counts measurements, so the line redraws when the context or cost moves.
 const measured = atom({ plugin: 'atc-footer', key: 'measured' } as const, 0)
@@ -23,9 +23,11 @@ export const register: Register = on => {
     const tokens = context.tokens ?? 0
     const { mode, color, rest } = splitHint(e.props.hint)
     const { Box, Text } = $.ui.resolve(e)
+    // Background work gets a line of its own, so a narrow pane never cuts it.
+    const isBelow = hasBackgroundWork(rest)
 
     return (
-      <Box>
+      <Box flexDirection="column">
         <Text wrap="truncate-end">
           {mode ? <Text color={color}>{mode}</Text> : null}
           {mode ? <Text dimColor> · </Text> : null}
@@ -36,8 +38,13 @@ export const register: Register = on => {
             <Text color={cell.color}>{cell.glyph}</Text>
           ))}
           <Text color="success"> ${(cost?.usd ?? 0).toFixed(2)}</Text>
-          {rest ? <Text dimColor> · {rest}</Text> : null}
+          {rest && !isBelow ? <Text dimColor> · {rest}</Text> : null}
         </Text>
+        {isBelow ? (
+          <Text dimColor wrap="wrap">
+            {rest}
+          </Text>
+        ) : null}
       </Box>
     )
   })

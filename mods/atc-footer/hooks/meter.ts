@@ -64,3 +64,8 @@ export function splitHint(hint: string) {
 
   return { mode, color, rest: parts.slice(isMode ? 1 : 0).join(' · ') }
 }
+
+/** Whether the hint lists work still going on behind the prompt, such as "2 shells". */
+export function hasBackgroundWork(rest: string): boolean {
+  return /\b\d+ [^·]*\b(shells?|monitors?|agents?|tasks?|teammates?|workflows?|sessions?)\b/i.test(rest)
+}

@@ -1,6 +1,6 @@
 import { expect, test } from 'claude-code/testing'
 
-import { cells, formatTokens, splitHint, tipColor } from './meter'
+import { cells, formatTokens, hasBackgroundWork, splitHint, tipColor } from './meter'
 
 const HINT = '⏵⏵ auto mode on (shift+tab to cycle) · esc to interrupt'
 
@@ -48,4 +48,37 @@ test('the text matches the tip of the bar', () => {
   expect(tipColor(0)).toBe('#5ed6a0')
   expect(tipColor(0.5)).toBe(cells(0.5)[6]?.color)
   expect(tipColor(1)).toBe('#f2707a')
+})
+
+test('background work moves to a second line', async ($, on) => {
+  on('session.usage', () => ({
+    value: {
+      startedAt: 0,
+      context: { tokens: 0, window: 1_000_000, percent: 0 },
+      rateLimits: [],
+      cost: { usd: 0 },
+    },
+  }))
+  const ui = await $.ui.mount({
+    plugin: 'atc-footer',
+    component: 'PromptHint',
+    surface: 'terminal',
+    props: {
+      isDraft: false,
+      isWorking: true,
+      hint: '⏵⏵ auto mode on · 2 shells · esc to interrupt',
+    },
+  })
+  const lines = (await ui.findAll({ type: 'Text' })).map(line => line.text)
+
+  expect(lines[0]).toBe('⏵⏵ auto mode on · 0/1.0M ━━━━━━━━━━━━━━ $0.00')
+  expect(lines).toContain('2 shells · esc to interrupt')
+  await ui.unmount()
+})
+
+test('only background work counts as background work', () => {
+  expect(hasBackgroundWork('1 shell')).toBe(true)
+  expect(hasBackgroundWork('3 background agents · esc to interrupt')).toBe(true)
+  expect(hasBackgroundWork('? for shortcuts')).toBe(false)
+  expect(hasBackgroundWork('esc to interrupt')).toBe(false)
 })
