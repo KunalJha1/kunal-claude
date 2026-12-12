@@ -39,6 +39,13 @@ export function cells(fraction: number) {
   }))
 }
 
+/** The colour at the bar's tip, for the text beside it. */
+export function tipColor(fraction: number): string {
+  const lit = cells(fraction).filter(cell => cell.color !== TRACK)
+
+  return lit.at(-1)?.color ?? gradient(0)
+}
+
 /** Parts the mode label from the rest, without the "shift+tab to cycle" hint. */
 export function splitHint(hint: string) {
   const parts = hint

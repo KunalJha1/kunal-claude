@@ -1,6 +1,6 @@
 import { expect, test } from 'claude-code/testing'
 
-import { cells, formatTokens, splitHint } from './meter'
+import { cells, formatTokens, splitHint, tipColor } from './meter'
 
 const HINT = '⏵⏵ auto mode on (shift+tab to cycle) · esc to interrupt'
 
@@ -42,4 +42,10 @@ test('a hint without a mode is kept', () => {
     color: 'warning',
     rest: '? for shortcuts',
   })
+})
+
+test('the text matches the tip of the bar', () => {
+  expect(tipColor(0)).toBe('#5ed6a0')
+  expect(tipColor(0.5)).toBe(cells(0.5)[6]?.color)
+  expect(tipColor(1)).toBe('#f2707a')
 })

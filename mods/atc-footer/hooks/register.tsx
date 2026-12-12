@@ -1,7 +1,7 @@
 import { atom, read, update } from 'claude-code'
 import type { Register } from 'claude-code'
 
-import { cells, formatTokens, splitHint } from './meter'
+import { cells, formatTokens, splitHint, tipColor } from './meter'
 
 // Counts measurements, so the line redraws when the context or cost moves.
 const measured = atom({ plugin: 'atc-footer', key: 'measured' } as const, 0)
@@ -29,7 +29,7 @@ export const register: Register = on => {
         <Text wrap="truncate-end">
           {mode ? <Text color={color}>{mode}</Text> : null}
           {mode ? <Text dimColor> · </Text> : null}
-          <Text dimColor>
+          <Text color={tipColor(tokens / context.window)}>
             {formatTokens(tokens)}/{formatTokens(context.window)}{' '}
           </Text>
           {cells(tokens / context.window).map(cell => (
