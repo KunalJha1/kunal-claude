@@ -69,3 +69,11 @@ export function splitHint(hint: string) {
 export function hasBackgroundWork(rest: string): boolean {
   return /\b\d+ [^·]*\b(shells?|monitors?|agents?|tasks?|teammates?|workflows?|sessions?)\b/i.test(rest)
 }
+
+/** Keeps each part, such as "2 shells", whole when the line wraps. */
+export function keepTogether(rest: string): string {
+  return rest
+    .split(' · ')
+    .map(part => part.replaceAll(' ', '\u00a0'))
+    .join(' · ')
+}

@@ -50,7 +50,7 @@ test('the text matches the tip of the bar', () => {
   expect(tipColor(1)).toBe('#f2707a')
 })
 
-test('background work moves to a second line', async ($, on) => {
+test('background work stays on the line, in parts that wrap whole', async ($, on) => {
   on('session.usage', () => ({
     value: {
       startedAt: 0,
@@ -69,10 +69,11 @@ test('background work moves to a second line', async ($, on) => {
       hint: '⏵⏵ auto mode on · 2 shells · esc to interrupt',
     },
   })
-  const lines = (await ui.findAll({ type: 'Text' })).map(line => line.text)
+  const line = (await ui.find({ type: 'Text' }))?.text ?? ''
 
-  expect(lines[0]).toBe('⏵⏵ auto mode on · 0/1.0M ━━━━━━━━━━━━━━ $0.00')
-  expect(lines).toContain('2 shells · esc to interrupt')
+  expect(line).toBe(
+    '⏵⏵ auto mode on · 0/1.0M ━━━━━━━━━━━━━━ $0.00 · 2\u00a0shells · esc\u00a0to\u00a0interrupt',
+  )
   await ui.unmount()
 })
 

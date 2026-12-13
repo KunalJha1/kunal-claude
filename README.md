@@ -2,7 +2,7 @@
 
 My Claude Code setup, shared across computers.
 
-- `mods/atc-footer`: the bottom line shows context used, a gradient bar and the estimated API cost, without the "shift+tab to cycle" hint. Background shells and agents go on a second line, so they are never cut off.
+- `mods/atc-footer`: the bottom line shows context used, a gradient bar and the estimated API cost, without the "shift+tab to cycle" hint. Background shells and agents follow on the same line, and wrap to the next one in a narrow pane instead of being cut off.
 - `settings.json`: auto mode by default, and the fullscreen interface, whose copy has no stray line breaks or side padding.
 
 ## Set up or update a computer
