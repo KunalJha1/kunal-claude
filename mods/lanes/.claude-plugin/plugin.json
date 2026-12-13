@@ -1,0 +1,6 @@
+{
+  "name": "lanes",
+  "version": "0.2.0",
+  "description": "A live pane of a session's agents, their steps and PRs, that asks stuck ones to check themselves",
+  "types": "./types/index.d.ts"
+}
