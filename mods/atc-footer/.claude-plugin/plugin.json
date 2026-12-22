@@ -1,6 +1,6 @@
 {
   "name": "atc-footer",
-  "version": "0.5.0",
-  "description": "Shows context size, a gradient fill bar and estimated API cost in the mode line",
+  "version": "0.6.0",
+  "description": "Shows Claude's activity (working, needs you, done), context size, a gradient fill bar, estimated API cost and the project's servers in the mode line",
   "types": "./types/index.d.ts"
 }

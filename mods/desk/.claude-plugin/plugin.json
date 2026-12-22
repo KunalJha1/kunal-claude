@@ -1,0 +1,6 @@
+{
+  "name": "desk",
+  "version": "0.1.0",
+  "description": "/desk: a pane of this repo's open work (PRs, unpushed branches, uncommitted worktrees) and a dump of ideas to pull from later",
+  "types": "./types/index.d.ts"
+}

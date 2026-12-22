@@ -1,16 +1,23 @@
 {
   "name": "claude-setup",
-  "owner": { "name": "KunalJha1" },
+  "owner": {
+    "name": "KunalJha1"
+  },
   "plugins": [
     {
       "name": "atc-footer",
       "source": "./mods/atc-footer",
-      "description": "Context size, a gradient fill bar and estimated API cost in the mode line"
+      "description": "Claude's activity (working, needs you, done), context size, a gradient fill bar, estimated API cost and the project's servers in the mode line"
     },
     {
       "name": "lanes",
       "source": "./mods/lanes",
       "description": "A live pane of a session's agents, their steps and PRs, that asks stuck ones to check themselves"
+    },
+    {
+      "name": "desk",
+      "source": "./mods/desk",
+      "description": "/desk: this repo's open PRs, unpushed branches and uncommitted worktrees, and a dump of work to pull from later"
     }
   ]
 }
